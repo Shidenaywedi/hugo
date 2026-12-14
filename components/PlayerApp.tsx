@@ -64,7 +64,7 @@ export default function PlayerApp() {
   useEffect(() => {
     if (!pid) return;
     refresh();
-    const timer = setInterval(refresh, 1600);
+    const timer = setInterval(refresh, 3000);
     return () => clearInterval(timer);
   }, [pid, refresh]);
 

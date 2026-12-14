@@ -284,10 +284,6 @@ async function resolveRound(
       });
     });
 
-    wins.forEach((win, index) => {
-      tx.set(db().collection("wins").doc(`${game}_${drawNo}_${index}`), win);
-    });
-
     const nextNo = roundNo + 1;
     const drawSeconds = settings.drawSeconds[game] ?? GAME_META[game].drawSeconds;
     const startsAt = now + round.revealSeconds * 1000;
@@ -572,12 +568,11 @@ export async function claimCoins(playerId: string): Promise<{ ok: boolean; error
 
 export async function getState(playerId: string, name?: string): Promise<StateResponse> {
   await tick();
-  const [settings, playerRaw, rounds, recent, hall] = await Promise.all([
+  const [settings, playerRaw, rounds, recent] = await Promise.all([
     getSettings(),
     ensurePlayer(playerId, name),
     getLiveRounds(),
     getRecentDraws(),
-    getHall(),
   ]);
 
   const grouped: Record<GameId, RecentDraw[]> = { keno: [], wheel: [], drop: [] };
@@ -603,7 +598,7 @@ export async function getState(playerId: string, name?: string): Promise<StateRe
     },
     rounds: viewRounds,
     recent: grouped,
-    hall,
+    hall: [],
     myWins: history.slice().reverse(),
   };
 }
