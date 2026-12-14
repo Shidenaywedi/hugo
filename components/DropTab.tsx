@@ -37,8 +37,22 @@ export default function DropTab({ state, round, phase, now, busy, onBet }: GameP
 
   const pot = Math.floor(((round?.totalStake ?? 0) / DROP_WINNERS) * 10) / 10;
 
+  const myWin = mySlots.some((s) => winners.includes(s));
+  const myPayout = mine.reduce((a, t) => a + (t.payout ?? 0), 0);
+
   return (
     <div>
+      {phase === "reveal" && result && (
+        <div className={`win-banner${myWin ? " win" : ""}`} style={{ marginBottom: 14 }}>
+          <div className="wb-title">
+            {myWin ? "🏆 YOU SURVIVED!" : "Drop complete"}
+          </div>
+          <div className="wb-sub">
+            Draw #{String(drawnRound?.drawNo).padStart(4, "0")} · Survivors: {winners.join(", ")}
+            {myWin ? ` · +${formatCoins(myPayout)} coins` : ""}
+          </div>
+        </div>
+      )}
       <div className="spread" style={{ marginBottom: 10 }}>
         <div className="small muted">
           <strong style={{ color: "var(--ink)" }}>{taken.size}</strong> / {DROP_SLOTS} slots taken ·{" "}

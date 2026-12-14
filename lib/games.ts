@@ -35,7 +35,7 @@ export const GAME_META: Record<GameId, GameMeta> = {
     tab: "Mini Keno",
     tagline: "Pick 3 or 4 of 20. Five balls fall. Lightning numbers pay extra.",
     drawSeconds: 60,
-    revealSeconds: 5,
+    revealSeconds: 10,
   },
   wheel: {
     id: "wheel",
@@ -43,7 +43,7 @@ export const GAME_META: Record<GameId, GameMeta> = {
     tab: "Color Wheel",
     tagline: "Pick one color and one digit. Watch the wheel land your combo.",
     drawSeconds: 30,
-    revealSeconds: 6,
+    revealSeconds: 10,
   },
   drop: {
     id: "drop",

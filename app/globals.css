@@ -1007,6 +1007,44 @@ button:disabled {
   line-height: 1.5;
 }
 
+/* ---------- winner banner ---------- */
+.win-banner {
+  padding: 16px 20px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 201, 60, 0.45);
+  background: linear-gradient(120deg, rgba(255, 201, 60, 0.16), rgba(139, 92, 246, 0.16));
+  animation: celebrateIn 0.5s ease both;
+  text-align: center;
+}
+
+.win-banner.win {
+  border-color: rgba(57, 229, 140, 0.6);
+  background: linear-gradient(120deg, rgba(57, 229, 140, 0.22), rgba(255, 201, 60, 0.16));
+  box-shadow: 0 0 30px rgba(57, 229, 140, 0.35);
+}
+
+.win-banner .wb-title {
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: 1.2px;
+  color: var(--gold);
+}
+
+.win-banner.win .wb-title {
+  color: var(--green);
+}
+
+.win-banner .wb-sub {
+  margin-top: 6px;
+  font-size: 13px;
+  color: #ffe9b0;
+  font-variant-numeric: tabular-nums;
+}
+
+.win-banner.win .wb-sub {
+  color: #d8ffe8;
+}
+
 /* ---------- celebration ---------- */
 .celebrate {
   margin-top: 14px;

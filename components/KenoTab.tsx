@@ -58,8 +58,22 @@ export default function KenoTab({ state, round, phase, now, busy, onBet }: GameP
 
   const lastDraw = state.recent.keno[0];
 
+  const myWin = mine.some((t) => (t.payout ?? 0) > 0);
+  const myPayout = mine.reduce((a, t) => a + (t.payout ?? 0), 0);
+
   return (
     <div>
+      {phase === "reveal" && result && (
+        <div className={`win-banner${myWin ? " win" : ""}`} style={{ marginBottom: 14 }}>
+          <div className="wb-title">
+            {myWin ? "🏆 YOU WIN!" : "Draw complete"}
+          </div>
+          <div className="wb-sub">
+            Draw #{String(drawnRound?.drawNo).padStart(4, "0")} · {result.numbers.join(" · ")}
+            {myWin ? ` · +${formatCoins(myPayout)} coins` : ""}
+          </div>
+        </div>
+      )}
       <div className="spread" style={{ marginBottom: 12 }}>
         <div className="small muted">
           <strong style={{ color: "var(--ink)" }}>{picks.length}</strong> picked · choose 3 or 4

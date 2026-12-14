@@ -29,8 +29,24 @@ export default function WheelTab({ state, round, phase, now, busy, onBet }: Game
   const colorIndex = shown ? COLORS.findIndex((c) => c.id === shown.color) : -1;
   const angle = colorIndex >= 0 ? 1440 - (colorIndex * 90 + 45) : 0;
 
+  const myTicket = (round?.tickets ?? []).find((t) => t.playerId === state.player.id);
+  const myWin = !!result && (myTicket?.payout ?? 0) > 0;
+  const myPayout = myTicket?.payout ?? 0;
+
   return (
-    <div className="wheel-wrap">
+    <div>
+      {phase === "reveal" && result && (
+        <div className={`win-banner${myWin ? " win" : ""}`} style={{ marginBottom: 14 }}>
+          <div className="wb-title">
+            {myWin ? "🏆 YOU WIN!" : "Draw complete"}
+          </div>
+          <div className="wb-sub">
+            Draw #{String(drawnRound?.drawNo ?? lastDraw?.drawNo ?? 0).padStart(4, "0")} · {result.color.toUpperCase()} {result.digit}
+            {myWin ? ` · +${formatCoins(myPayout)} coins` : ""}
+          </div>
+        </div>
+      )}
+      <div className="wheel-wrap">
       <div className="wheel-stage">
         <div className="wheel-pointer" />
         <div
@@ -117,17 +133,6 @@ export default function WheelTab({ state, round, phase, now, busy, onBet }: Game
           </button>
         </div>
 
-        {phase === "reveal" && result && (
-          <div className="celebrate" style={{ marginTop: 12 }}>
-            <div className="big" style={{ color: colorHexOf(result.color) }}>
-              {result.digit}
-            </div>
-            <div className="txt">
-              Landed on <strong>{result.color.toUpperCase()} {result.digit}</strong> · draw #
-              {String(drawnRound?.drawNo ?? lastDraw?.drawNo ?? 0).padStart(4, "0")}
-            </div>
-          </div>
-        )}
 
         <div className="ticket-list">
           {(round?.tickets ?? [])
@@ -180,6 +185,7 @@ export default function WheelTab({ state, round, phase, now, busy, onBet }: Game
             </strong>
           </div>
         )}
+      </div>
       </div>
     </div>
   );
