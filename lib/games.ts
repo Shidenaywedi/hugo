@@ -9,8 +9,8 @@ import type {
   WheelResult,
 } from "./types";
 
-export const KENO_POOL = 20;
-export const KENO_DRAWS = 5;
+export const KENO_POOL = 100;
+export const KENO_DRAWS = 20;
 export const DROP_SLOTS = 100;
 export const DROP_WINNERS = 3;
 export const DROP_SLOT_PRICE = 10;

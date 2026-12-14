@@ -407,9 +407,13 @@ button:disabled {
 /* ---------- kenO grid ---------- */
 .keno-grid {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 8px;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 5px;
   max-width: 540px;
+}
+
+.keno-grid .tile {
+  font-size: clamp(10px, 2vw, 14px);
 }
 
 .tile {

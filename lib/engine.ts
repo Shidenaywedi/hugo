@@ -119,12 +119,8 @@ function generateResult(
   const target = difficultyTarget(difficulty);
 
   if (game === "keno") {
-    const score = (numbers: number[]) =>
-      payoutRatio(
-        tickets.map((t) => kenoTicketPayout(t.picks ?? [], { numbers }, boosts, t.stake).payout),
-        totalStake,
-      );
-    const numbers = pickBest(60, () => sampleNumbers(KENO_POOL, KENO_DRAWS), score, target);
+    // Pure random draw: a ticket wins only when all its picks are drawn.
+    const numbers = sampleNumbers(KENO_POOL, KENO_DRAWS);
     return { numbers } as KenoResult;
   }
 
