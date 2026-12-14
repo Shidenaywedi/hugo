@@ -71,7 +71,7 @@ button:disabled {
 .shell {
   position: relative;
   z-index: 1;
-  max-width: 1240px;
+  max-width: 100%;
   margin: 0 auto;
   padding: 22px 20px 56px;
 }
@@ -409,7 +409,7 @@ button:disabled {
   display: grid;
   grid-template-columns: repeat(10, minmax(0, 1fr));
   gap: 5px;
-  max-width: 540px;
+  max-width: 100%;
 }
 
 .keno-grid .tile {
@@ -1117,10 +1117,26 @@ button:disabled {
   to { transform: none; opacity: 1; }
 }
 
-.balls .ball:nth-child(2) { animation-delay: 0.07s; }
-.balls .ball:nth-child(3) { animation-delay: 0.14s; }
-.balls .ball:nth-child(4) { animation-delay: 0.21s; }
-.balls .ball:nth-child(5) { animation-delay: 0.28s; }
+.balls .ball:nth-child(1) { animation-delay: 0s; }
+.balls .ball:nth-child(2) { animation-delay: 1s; }
+.balls .ball:nth-child(3) { animation-delay: 2s; }
+.balls .ball:nth-child(4) { animation-delay: 3s; }
+.balls .ball:nth-child(5) { animation-delay: 4s; }
+.balls .ball:nth-child(6) { animation-delay: 5s; }
+.balls .ball:nth-child(7) { animation-delay: 6s; }
+.balls .ball:nth-child(8) { animation-delay: 7s; }
+.balls .ball:nth-child(9) { animation-delay: 8s; }
+.balls .ball:nth-child(10) { animation-delay: 9s; }
+.balls .ball:nth-child(11) { animation-delay: 10s; }
+.balls .ball:nth-child(12) { animation-delay: 11s; }
+.balls .ball:nth-child(13) { animation-delay: 12s; }
+.balls .ball:nth-child(14) { animation-delay: 13s; }
+.balls .ball:nth-child(15) { animation-delay: 14s; }
+.balls .ball:nth-child(16) { animation-delay: 15s; }
+.balls .ball:nth-child(17) { animation-delay: 16s; }
+.balls .ball:nth-child(18) { animation-delay: 17s; }
+.balls .ball:nth-child(19) { animation-delay: 18s; }
+.balls .ball:nth-child(20) { animation-delay: 19s; }
 
 .result-headline {
   display: flex;

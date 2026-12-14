@@ -313,23 +313,6 @@ export default function PlayerApp() {
           </section>
 
           <section className="panel">
-            <h2 className="panel-title">Hall of wins</h2>
-            <p className="panel-sub">Every win is stored in the room ledger.</p>
-            <div style={{ marginTop: 8 }}>
-              {state.hall.length === 0 && (
-                <div className="feed-empty">No wins yet. Be the first.</div>
-              )}
-              {state.hall.map((win, i) => (
-                <div className="win-row" key={`${win.drawNo}-${i}`}>
-                  <span className="win-name">{win.name}</span>
-                  <span className="win-tag">{padDrawNo(win.drawNo)}</span>
-                  <span className="win-amount">+{formatCoins(win.payout)}</span>
-                </div>
-              ))}
-            </div>
-          </section>
-
-          <section className="panel">
             <h2 className="panel-title">Your last wins</h2>
             <div style={{ marginTop: 8 }}>
               {state.myWins.length === 0 && (
