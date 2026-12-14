@@ -336,6 +336,46 @@ export async function tickGame(game: GameId, settings: Settings, now: number): P
   }
 }
 
+let lastCleanup = 0;
+
+async function cleanupOldDraws(): Promise<void> {
+  if (Date.now() - lastCleanup < 30000) return;
+  lastCleanup = Date.now();
+  try {
+    const liveSnap = await liveRef().get();
+    const live = (liveSnap.data() ?? {}) as Record<string, number>;
+    const roundsSnap = await db().collection("rounds").get();
+    const roundsByGame: Record<string, any[]> = { keno: [], wheel: [], drop: [] };
+    for (const doc of roundsSnap.docs) {
+      const r = doc.data() as Round;
+      if (!roundsByGame[r.game]) roundsByGame[r.game] = [];
+      roundsByGame[r.game].push({ doc, round: r });
+    }
+    const winsSnap = await db().collection("wins").get();
+    const winDocs = winsSnap.docs;
+    for (const game of GAME_ORDER) {
+      const currentNo = Number(live[game] ?? 0);
+      const keepRounds = new Set([currentNo, currentNo - 1, currentNo - 2]);
+      const keptDrawNos = new Set<number>();
+      for (const { round } of roundsByGame[game] ?? []) {
+        if (keepRounds.has(round.roundNo)) keptDrawNos.add(round.drawNo);
+      }
+      for (const { doc, round } of roundsByGame[game] ?? []) {
+        if (keepRounds.has(round.roundNo)) continue;
+        await doc.ref.delete();
+        if (round.drawNo) {
+          for (const w of winDocs) {
+            const wd = w.data() as WinRecord;
+            if (wd.game === game && wd.drawNo === round.drawNo) await w.ref.delete();
+          }
+        }
+      }
+    }
+  } catch (error) {
+    console.error("cleanup failed", error);
+  }
+}
+
 export async function tick(): Promise<void> {
   const settings = await getSettings();
   const now = Date.now();
@@ -346,6 +386,7 @@ export async function tick(): Promise<void> {
       }),
     ),
   );
+  await cleanupOldDraws().catch((error) => console.error("cleanup failed", error));
 }
 
 export async function getLiveRounds(): Promise<Record<GameId, Round | null>> {
