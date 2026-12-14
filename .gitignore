@@ -10,3 +10,6 @@ out
 next-env.d.ts
 .cloud-attachments
 tsconfig.tsbuildinfo
+
+.vercel
+.env*
